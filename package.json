@@ -1,0 +1,25 @@
+{
+  "name": "cli-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local terminal in a browser side panel. Node bridge + xterm.js extension (Chrome now, Firefox planned).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rummykhan/cli-companion.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "node bridge/server.js",
+    "build:xterm": "node scripts/copy-xterm.js",
+    "postinstall": "node scripts/fix-node-pty-perms.js"
+  },
+  "dependencies": {
+    "node-pty": "^1.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-web-links": "^0.11.0",
+    "@xterm/xterm": "^5.5.0"
+  }
+}

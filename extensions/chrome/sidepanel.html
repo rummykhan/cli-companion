@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>cli-companion</title>
+  <link rel="stylesheet" href="vendor/xterm.css" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="bar">
+    <span class="title">cli-companion</span>
+    <span id="status" class="status disconnected">offline</span>
+    <div class="spacer"></div>
+    <button id="reload" title="Reload active tab">↻ tab</button>
+    <button id="reconnect" title="Reconnect this session">⟳</button>
+    <button id="settings" title="Settings">⚙</button>
+  </header>
+
+  <nav class="tabs">
+    <ul id="tab-list" class="tab-list"></ul>
+    <button id="new-tab" class="new-tab" title="New tab (⌘T)">+</button>
+  </nav>
+
+  <dialog id="settings-dialog">
+    <form method="dialog">
+      <label>Bridge URL
+        <input id="url-input" type="text" spellcheck="false" />
+      </label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="save" value="save">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="terms"></div>
+
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="vendor/addon-web-links.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

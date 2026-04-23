@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "cli-companion",
+  "version": "0.1.0",
+  "description": "Local terminal in a Chrome side panel via a Node bridge.",
+  "permissions": ["sidePanel", "tabs", "storage"],
+  "host_permissions": ["ws://127.0.0.1/*", "ws://localhost/*"],
+  "action": {
+    "default_title": "Open cli-companion"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}
