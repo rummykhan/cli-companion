@@ -1,5 +1,7 @@
 # cli-companion
 
+![cli-companion side panel running a live zsh next to github.com](assets/screenshot.png)
+
 Your real local shell — zsh, bash, whatever `$SHELL` points to — running inside a browser side panel. xterm.js on the inside, a tiny Node PTY bridge on the outside. Open the panel, type commands, reload the page next to it.
 
 Think VS Code's integrated terminal, but in the browser you're actually building the thing for. Multi-tab, auto-reconnect, no page-content access.
