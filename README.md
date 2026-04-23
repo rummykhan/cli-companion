@@ -103,6 +103,17 @@ WebSocket, text frames. The extension uses a small in-band control channel so we
 - **MV3 can't load scripts from a CDN**, so xterm has to be vendored into the extension. `npm run build:xterm` does this — `extensions/*/vendor/` is gitignored; regenerate on fresh clones.
 - **Resize control frames** need branching on text-vs-binary, not on `raw[0]` — `ws` gives you a Buffer either way but the *framing* type matters. Fixed in `bridge/server.js`; verified end-to-end (resize to 132×40 → `tput cols` returns 132).
 
+## Prior art
+
+The pieces here aren't new — the packaging is.
+
+- [**ttyd**](https://github.com/tsl0922/ttyd) (11.5k ⭐) — the grandparent of this space. A C server that exposes a local shell over WebSocket and serves its own web UI at `localhost:7681`. Same architectural shape as `bridge/server.js`, minus the extension. If you want a browser terminal and don't care about side-panel integration, use ttyd.
+- [**ysk2014/webshell**](https://github.com/ysk2014/webshell), [**wrfly/container-web-tty**](https://github.com/wrfly/container-web-tty), and friends — node-pty + xterm.js + a web page, usually container-scoped.
+- Chrome's old **Secure Shell (hterm/nassh)** from Google — SSH client in a Chrome app, not a local shell.
+- **VS Code's integrated terminal** — does exactly this pattern, but inside an editor, not a browser extension.
+
+What's different here: it's an **MV3 side-panel extension**, not a full-tab web app. The terminal lives next to the page you're working on, the `↻ tab` button reloads that page, and tabs inside the panel are independent PTYs. Small, focused, and opinionated toward the edit-in-shell / see-it-render loop rather than general terminal-in-browser.
+
 ## Security notes
 
 - Bridge listens on `127.0.0.1` only; no external exposure.
